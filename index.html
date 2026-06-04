@@ -3,843 +3,1755 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mohammed Bin Mahfodh — Mechanical Drafter & CAD Specialist. 4+ years creating production-ready technical drawings, 3D models, and engineering documentation for architecture, food processing, and security electronics.">
+    <meta name="keywords" content="Mechanical Drafter, CAD Specialist, AutoCAD, Inventor, SolidWorks, Rhino 3D, GD&T, ASME Y14.5, Fresno, Clovis">
+    <meta name="author" content="Mohammed Bin Mahfodh">
     <title>Mohammed Bin Mahfodh — Mechanical Drafter & CAD Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0f172a;
-            --secondary: #1e293b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-dark: #0f172a;
+            --bg-dark-secondary: #1e293b;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
             --accent: #2563eb;
             --accent-light: #3b82f6;
-            --text: #334155;
-            --heading: #0f172a;
-            --light: #f8fafc;
-            --muted: #64748b;
-            --border: #e2e8f0;
+            --accent-dark: #1d4ed8;
+            --accent-gradient-start: #2563eb;
+            --accent-gradient-end: #7c3aed;
             --success: #059669;
             --warning: #d97706;
+            --danger: #dc2626;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-light: #64748b;
+            --border: #334155;
+            --border-light: #1e293b;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            color: var(--text);
-            line-height: 1.65;
-            background: #ffffff;
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
         }
-        /* Header / Hero */
-        .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: #fff;
-            padding: 100px 20px 80px;
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+        /* Selection */
+        ::selection { background: var(--accent); color: white; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        [data-theme="dark"] .navbar {
+            background: rgba(15,23,42,0.85);
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
             position: relative;
-            overflow: hidden;
+            transition: var(--transition);
         }
-        .hero::before {
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a::after {
             content: '';
             position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn-nav {
+            padding: 8px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-nav-primary {
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            color: white;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+        }
+        .btn-nav-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+        }
+        .theme-toggle {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .theme-toggle:hover {
+            background: var(--bg-tertiary);
+            color: var(--accent);
+            transform: rotate(15deg);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(37,99,235,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(124,58,237,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(59,130,246,0.1) 0%, transparent 40%);
             pointer-events: none;
         }
-        .hero-inner {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
         }
-        .hero-tag {
-            display: inline-block;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            padding: 6px 16px;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 120px 24px 80px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
             border-radius: 999px;
-            font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+        .hero-badge span {
+            width: 8px; height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
         .hero h1 {
-            font-size: 3.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: white;
             line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         .hero-subtitle {
-            font-size: 1.25rem;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: rgba(255,255,255,0.7);
             font-weight: 400;
-            opacity: 0.85;
-            margin-bottom: 8px;
+            margin-bottom: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
         }
-        .hero-meta {
-            font-size: 0.95rem;
-            opacity: 0.7;
+        .hero-location {
             display: flex;
-            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
             flex-wrap: wrap;
-            margin-top: 20px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.95rem;
+            margin-bottom: 40px;
         }
-        .hero-meta span { display: flex; align-items: center; gap: 6px; }
-        .hero-cta {
-            margin-top: 35px;
+        .hero-location span {
             display: flex;
-            gap: 14px;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
             flex-wrap: wrap;
         }
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 12px 28px;
-            border-radius: 6px;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: var(--radius);
             font-weight: 600;
             font-size: 0.95rem;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: var(--transition);
             border: none;
             cursor: pointer;
+            font-family: inherit;
         }
+        .btn-lg { padding: 16px 36px; font-size: 1rem; }
         .btn-primary {
-            background: var(--accent);
-            color: #fff;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            color: white;
+            box-shadow: 0 10px 30px rgba(37,99,235,0.3);
         }
-        .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(37,99,235,0.4);
+        }
         .btn-outline {
             background: transparent;
-            color: #fff;
-            border: 1.5px solid rgba(255,255,255,0.4);
+            color: white;
+            border: 1.5px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
         }
-        .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.7); }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
 
-        /* Layout */
+        /* Section Base */
+        section { padding: 100px 24px; }
         .container {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 24px;
         }
-        section {
-            padding: 70px 0;
-            border-bottom: 1px solid var(--border);
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
         }
-        section:last-child { border-bottom: none; }
-        h2 {
-            font-size: 1.6rem;
-            color: var(--heading);
-            margin-bottom: 30px;
+        .section-label {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.1));
+            color: var(--accent);
+            font-size: 0.8rem;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(37,99,235,0.15);
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 40px 24px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--radius);
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .about-visual {
+            position: relative;
+        }
+        .about-card {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gradient-start), var(--accent-gradient-end));
+        }
+        .about-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        .about-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 8px;
+        }
+        .about-highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        .about-highlight-icon {
+            width: 40px; height: 40px;
+            min-width: 40px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.1));
+            border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
-            gap: 10px;
-        }
-        h2 .icon {
-            width: 32px;
-            height: 32px;
-            background: var(--light);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
             justify-content: center;
+            font-size: 1.2rem;
+        }
+        .about-highlight-text {
             font-size: 0.9rem;
-        }
-
-        /* Summary */
-        .summary-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text);
-        }
-        .highlights {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-        .highlight-card {
-            background: var(--light);
-            border: 1px solid var(--border);
-            padding: 24px;
-            border-radius: 10px;
-        }
-        .highlight-card .num {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            display: block;
-            margin-bottom: 6px;
-        }
-        .highlight-card .label {
-            font-size: 0.9rem;
-            color: var(--muted);
+            color: var(--text-secondary);
             font-weight: 500;
+            line-height: 1.5;
         }
 
         /* Experience */
-        .timeline { position: relative; }
-        .job {
-            margin-bottom: 40px;
-            padding-left: 28px;
-            border-left: 2px solid var(--border);
+        .experience-section { background: var(--bg-secondary); }
+        .timeline {
             position: relative;
+            max-width: 800px;
+            margin: 0 auto;
         }
-        .job::before {
+        .timeline::before {
             content: '';
             position: absolute;
-            left: -7px;
-            top: 6px;
-            width: 12px;
-            height: 12px;
-            background: var(--accent);
-            border-radius: 50%;
-            border: 2px solid #fff;
-            box-shadow: 0 0 0 2px var(--accent);
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            border-radius: 2px;
         }
-        .job:last-child { margin-bottom: 0; }
-        .job-header {
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            padding-bottom: 48px;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-dot {
+            position: absolute;
+            left: 15px;
+            top: 6px;
+            width: 20px; height: 20px;
+            background: var(--bg-primary);
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--bg-secondary);
+            z-index: 2;
+        }
+        .timeline-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .timeline-card:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateX(4px);
+            border-color: var(--accent);
+        }
+        .timeline-card:hover::before { opacity: 1; }
+        .timeline-header {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: flex-start;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 6px;
+            gap: 12px;
+            margin-bottom: 8px;
         }
-        .job-title {
+        .timeline-title {
+            font-size: 1.2rem;
             font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--heading);
+            color: var(--text-primary);
         }
-        .job-date {
-            font-size: 0.85rem;
-            color: var(--muted);
-            font-weight: 500;
-            background: var(--light);
-            padding: 4px 12px;
-            border-radius: 20px;
+        .timeline-date {
+            background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(124,58,237,0.08));
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            border: 1px solid rgba(37,99,235,0.15);
         }
-        .job-company {
-            font-size: 0.95rem;
+        .timeline-company {
+            font-size: 1rem;
             color: var(--accent);
             font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .timeline-list {
+            list-style: none;
+        }
+        .timeline-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .timeline-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px; height: 6px;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            border-radius: 50%;
+        }
+        .timeline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(5,150,105,0.08), rgba(16,185,129,0.08));
+            color: var(--success);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(5,150,105,0.2);
+        }
+
+        /* Projects */
+        .projects-filter {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent);
+        }
+        .project-header {
+            padding: 28px 28px 0;
+        }
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
             margin-bottom: 12px;
         }
-        .job ul {
-            list-style: none;
-            padding: 0;
+        .project-tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
         }
-        .job ul li {
+        .project-tag.accent {
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.1));
+            color: var(--accent);
+            border-color: rgba(37,99,235,0.2);
+        }
+        .project-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        .project-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .project-body {
+            padding: 0 28px;
+            flex: 1;
+        }
+        .project-body p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .project-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .project-list li {
             position: relative;
             padding-left: 18px;
             margin-bottom: 8px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
         }
-        .job ul li::before {
+        .project-list li::before {
             content: '›';
             position: absolute;
             left: 0;
             color: var(--accent);
             font-weight: 700;
         }
-        .job-badge {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 0.8rem;
-            background: #ecfdf5;
-            color: var(--success);
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-weight: 600;
+        .project-footer {
+            padding: 20px 28px 28px;
+            margin-top: auto;
         }
-
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-        .project-card {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 28px;
-            transition: box-shadow 0.2s, transform 0.2s;
-        }
-        .project-card:hover {
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-            transform: translateY(-3px);
-        }
-        .project-card h3 {
-            font-size: 1.05rem;
-            color: var(--heading);
-            margin-bottom: 6px;
-        }
-        .project-card .project-meta {
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 14px;
-            font-weight: 500;
-        }
-        .project-card p {
-            font-size: 0.92rem;
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-        .project-card .outcome {
-            font-size: 0.85rem;
-            background: #eff6ff;
-            color: var(--accent);
-            padding: 10px 14px;
-            border-radius: 6px;
-            font-weight: 600;
+        .project-outcome {
+            background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(124,58,237,0.05));
             border-left: 3px solid var(--accent);
-        }
-
-        /* Skills Matrix */
-        .skills-section { background: var(--light); }
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-        .skill-group {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 24px;
-        }
-        .skill-group h3 {
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--muted);
-            margin-bottom: 16px;
-            font-weight: 700;
-        }
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .skill-tag {
-            background: #f1f5f9;
-            color: var(--text);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid var(--border);
-        }
-        .skill-tag.expert { background: #eff6ff; color: var(--accent); border-color: #bfdbfe; }
-        .skill-tag.cert { background: #ecfdf5; color: var(--success); border-color: #a7f3d0; }
-
-        /* Tool Matrix Table */
-        .tools-table {
-            width: 100%;
-            border-collapse: collapse;
+            padding: 14px 18px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
             font-size: 0.9rem;
-            margin-top: 10px;
-        }
-        .tools-table th {
-            text-align: left;
-            padding: 12px;
-            background: var(--light);
-            color: var(--muted);
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-            border-bottom: 2px solid var(--border);
-        }
-        .tools-table td {
-            padding: 14px 12px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: middle;
-        }
-        .tools-table tr:hover td { background: #fafafa; }
-        .level-pill {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-        .level-expert { background: #eff6ff; color: var(--accent); }
-        .level-advanced { background: #f0fdf4; color: var(--success); }
-        .level-proficient { background: #fffbeb; color: var(--warning); }
-        .level-familiar { background: #f3f4f6; color: var(--muted); }
-        .match-badge {
-            font-size: 0.75rem;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-weight: 700;
-        }
-        .match-g { background: #dbeafe; color: #1e40af; }
-        .match-i { background: #dcfce7; color: #166534; }
-
-        /* Education & Certs */
-        .edu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-        .edu-card {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 24px;
-            position: relative;
-        }
-        .edu-card .degree {
-            font-weight: 700;
-            color: var(--heading);
-            font-size: 1.05rem;
-            margin-bottom: 4px;
-        }
-        .edu-card .school {
-            color: var(--accent);
+            color: var(--text-primary);
             font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 4px;
+            line-height: 1.5;
         }
-        .edu-card .year {
-            font-size: 0.85rem;
-            color: var(--muted);
+
+        /* Skills */
+        .skills-section { background: var(--bg-secondary); }
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
         }
-        .cert-list {
-            list-style: none;
-            margin-top: 20px;
+        .skill-category {
+            margin-bottom: 32px;
         }
-        .cert-list li {
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border);
+        .skill-category:last-child { margin-bottom: 0; }
+        .skill-category h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.95rem;
         }
-        .cert-list li:last-child { border-bottom: none; }
-        .cert-icon {
-            width: 28px;
-            height: 28px;
-            background: #eff6ff;
-            color: var(--accent);
-            border-radius: 50%;
-            display: inline-flex;
+        .skill-category h3 .icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.1));
+            border-radius: var(--radius-sm);
+            display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 1rem;
+        }
+        .skill-item {
+            margin-bottom: 16px;
+        }
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .skill-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .skill-level {
             font-size: 0.8rem;
             font-weight: 700;
-            flex-shrink: 0;
+            padding: 2px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .level-expert { background: rgba(37,99,235,0.1); color: var(--accent); }
+        .level-advanced { background: rgba(5,150,105,0.1); color: var(--success); }
+        .level-proficient { background: rgba(217,119,6,0.1); color: var(--warning); }
+        .level-familiar { background: rgba(100,116,139,0.1); color: var(--text-muted); }
+        .skill-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0;
+        }
+        .skill-fill.animate { width: var(--fill-width); }
+
+        /* Certifications */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .cert-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(124,58,237,0.05));
+            border-radius: 0 0 0 100%;
+            pointer-events: none;
+        }
+        .cert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+        .cert-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        .cert-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        .cert-issuer {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .cert-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Education */
+        .edu-section { background: var(--bg-secondary); }
+        .edu-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .edu-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 24px;
+            align-items: start;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: var(--transition);
+        }
+        .edu-item:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+        .edu-year {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+        }
+        .edu-content h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .edu-school {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .edu-location {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .edu-note {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            transition: var(--transition);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent);
+        }
+        .service-icon {
+            width: 64px; height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(124,58,237,0.1));
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            border: 1px solid rgba(37,99,235,0.15);
+        }
+        .service-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
         }
 
         /* Contact */
         .contact-section {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: #fff;
-            text-align: center;
-            padding: 80px 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
         }
-        .contact-section h2 { color: #fff; justify-content: center; }
-        .contact-section h2 .icon { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff; }
+        .contact-section .section-title,
+        .contact-section .section-desc { color: rgba(255,255,255,0.9); }
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
             gap: 20px;
-            max-width: 700px;
-            margin: 30px auto 0;
         }
-        .contact-item {
-            background: rgba(255,255,255,0.06);
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.05);
             border: 1px solid rgba(255,255,255,0.1);
-            padding: 20px;
-            border-radius: 10px;
+            border-radius: var(--radius);
+            transition: var(--transition);
         }
-        .contact-item strong {
+        .contact-detail:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateX(4px);
+        }
+        .contact-detail-icon {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-detail-text strong {
             display: block;
             font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            opacity: 0.7;
-            margin-bottom: 6px;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            margin-bottom: 2px;
         }
-        .contact-item span { font-size: 1rem; font-weight: 500; }
+        .contact-detail-text span {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .contact-form {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-light);
+            background: rgba(255,255,255,0.08);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+        }
 
         /* Footer */
         footer {
+            background: var(--bg-dark);
+            color: rgba(255,255,255,0.5);
+            padding: 40px 24px;
             text-align: center;
-            padding: 30px;
-            font-size: 0.85rem;
-            color: var(--muted);
-            background: #fff;
-            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer a:hover { color: var(--accent-light); }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .hero-subtitle { font-size: 1.05rem; }
-            section { padding: 50px 0; }
-            .job-header { flex-direction: column; }
-            .tools-table { font-size: 0.8rem; }
-            .tools-table th, .tools-table td { padding: 10px 8px; }
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .skills-layout { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .timeline::before { left: 16px; }
+            .timeline-item { padding-left: 50px; }
+            .timeline-dot { left: 7px; }
+            .edu-item { grid-template-columns: 1fr; }
+            .edu-year {
+                writing-mode: horizontal-tb;
+                transform: none;
+                display: inline-block;
+                margin-bottom: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            section { padding: 60px 16px; }
+            .hero-content { padding: 100px 16px 60px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-highlights { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .certs-grid { grid-template-columns: 1fr; }
+            .contact-form { padding: 24px; }
+        }
+
+        /* Print Styles */
+        @media print {
+            .navbar, .hero-cta, .hero-scroll, .projects-filter,
+            .contact-form, .theme-toggle, .btn-nav, .mobile-menu-btn {
+                display: none !important;
+            }
+            .hero { min-height: auto; padding: 40px 0; background: white !important; }
+            .hero h1, .hero-subtitle, .hero-location { color: black !important; }
+            section { padding: 30px 0; page-break-inside: avoid; }
+            body { background: white; color: black; }
+            .timeline-card, .project-card, .cert-card, .edu-item, .service-card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                break-inside: avoid;
+            }
         }
     </style>
 <base target="_blank">
 </head>
 <body>
 
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">MBM.</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+            <a href="#contact" class="btn-nav btn-nav-primary">Hire Me</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </div>
+</nav>
+
 <!-- Hero -->
-<header class="hero">
-    <div class="hero-inner">
-        <div class="hero-tag">Portfolio & Resume</div>
-        <h1>Mohammed Bin Mahfodh</h1>
-        <div class="hero-subtitle">Mechanical Drafter & CAD Specialist</div>
-        <div class="hero-meta">
+<header class="hero" id="home">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><span></span> Available for Projects</div>
+        <h1>Mohammed Bin <span class="gradient-text">Mahfodh</span></h1>
+        <p class="hero-subtitle">Mechanical Drafter & CAD Specialist transforming legacy 2D chaos into production-ready 3D precision</p>
+        <div class="hero-location">
             <span>📍 Clovis, CA 93611</span>
             <span>✉️ Mohammed.Bin.Mahfodh@outlook.com</span>
             <span>🌐 Remote-Capable</span>
         </div>
         <div class="hero-cta">
-            <a href="#experience" class="btn btn-primary">View Experience</a>
-            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            <a href="#projects" class="btn btn-lg btn-primary">View My Work</a>
+            <a href="mailto:Mohammed.Bin.Mahfodh@outlook.com" class="btn btn-lg btn-outline">Get In Touch</a>
         </div>
     </div>
+    <a href="#about" class="hero-scroll">↓</a>
 </header>
 
-<!-- Summary -->
+<!-- Stats -->
+<div class="stats-bar">
+    <div class="stats-grid">
+        <div class="stat-item fade-in">
+            <div class="stat-number">4+</div>
+            <div class="stat-label">Years Professional Drafting</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Legacy Drawings Converted</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">CAD & Modeling Tools</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Industries Served</div>
+        </div>
+    </div>
+</div>
+
+<!-- About -->
 <section id="about">
     <div class="container">
-        <h2><span class="icon">👤</span> Professional Summary</h2>
-        <p class="summary-text">
-            Detail-oriented Mechanical Drafter with 4+ years of professional experience creating precise technical drawings, 
-            3D models, and assembly documentation for manufacturing and construction projects. Proficient in AutoCAD Mechanical, 
-            Autodesk Inventor Professional, Rhino 3D, LibreCAD, and SolveSpace. Strong knowledge of GD&T, ASME drafting standards, 
-            and engineering documentation workflows. Proven ability to translate design concepts into production-ready drawings 
-            while ensuring accuracy, consistency, and compliance with industry standards.
-        </p>
-        <div class="highlights">
-            <div class="highlight-card"><span class="num">4+</span><span class="label">Years Professional CAD Drafting</span></div>
-            <div class="highlight-card"><span class="num">200+</span><span class="label">Legacy Drawings Converted to 3D</span></div>
-            <div class="highlight-card"><span class="num">3</span><span class="label">Industries — Architecture, Food Processing, Security/Electronics</span></div>
-            <div class="highlight-card"><span class="num">10+</span><span class="label">CAD & Modeling Tools</span></div>
+        <div class="section-header fade-in">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">Precision Engineering Meets Digital Craftsmanship</h2>
+            <p class="section-desc">Detail-oriented Mechanical Drafter with a track record of translating complex design concepts into manufacturing reality across architecture, food processing, and security electronics.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-visual fade-in">
+                <div class="about-card">
+                    <h3>What I Actually Do</h3>
+                    <p>I don't just draw lines — I build the digital infrastructure that engineers and manufacturers depend on. From parametric 3D models with full constraint trees to GD&T fabrication packages that welders can build from, every deliverable I produce is designed to survive first contact with the shop floor.</p>
+                </div>
+            </div>
+            <div class="about-text fade-in">
+                <p>My career began as a drafting intern at Pelco by Schneider Electric, where I earned my first full-time role by proving I could generate flat patterns and CNC-ready DXF exports that manufacturing never had to reject. That zero-rejection standard became my baseline.</p>
+                <p>At Lyons Magnus, I designed a stainless steel piping manifold for a juice concentrate processing line — modeling complex flow geometry in Rhino 3D, validating constraints in SolveSpace, and producing a fabrication package that cut errors by 30% compared to the previous iteration.</p>
+                <p>Today at Teter Architects & Engineers, I lead the conversion of our legacy 2D AutoCAD library into parametric Inventor 3D models. I've rebuilt 200+ drawings with full parameter tables, established department-wide template standards, and cut revision turnaround time by 25%.</p>
+                <div class="about-highlights">
+                    <div class="about-highlight">
+                        <div class="about-highlight-icon">🏭</div>
+                        <div class="about-highlight-text">Manufacturing-ready outputs: flat patterns, DXFs, GD&T packages</div>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="about-highlight-icon">📐</div>
+                        <div class="about-highlight-text">ASME Y14.5 GD&T compliance on every fabrication drawing</div>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="about-highlight-icon">🔄</div>
+                        <div class="about-highlight-text">Cross-platform fluency: AutoCAD, Inventor, Rhino, LibreCAD, SolveSpace</div>
+                    </div>
+                    <div class="about-highlight">
+                        <div class="about-highlight-icon">📋</div>
+                        <div class="about-highlight-text">ECO and revision control discipline across 50+ part numbers</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- Experience -->
-<section id="experience">
+<section id="experience" class="experience-section">
     <div class="container">
-        <h2><span class="icon">💼</span> Professional Experience</h2>
+        <div class="section-header fade-in">
+            <div class="section-label">Career Path</div>
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-desc">A progression from intern to standards owner, across three distinct industries that demanded different CAD paradigms.</p>
+        </div>
         <div class="timeline">
-
-            <div class="job">
-                <div class="job-header">
-                    <div class="job-title">Mechanical Drafter</div>
-                    <div class="job-date">2022 – Present</div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Mechanical Drafter</div>
+                        <div class="timeline-date">2022 – Present</div>
+                    </div>
+                    <div class="timeline-company">🏢 Teter Architects & Engineers — Fresno, CA</div>
+                    <ul class="timeline-list">
+                        <li>Produce detailed mechanical, plumbing, and HVAC system drawings for commercial and industrial building projects using AutoCAD Mechanical and Autodesk Inventor.</li>
+                        <li>Create 3D models and assembly drawings for custom mechanical equipment and building systems with full parametric constraint trees.</li>
+                        <li>Develop fabrication drawings with GD&T annotations per ASME Y14.5, complete BOMs, and material specifications.</li>
+                        <li>Collaborate with mechanical engineers and project managers to revise drawings based on design changes and client feedback.</li>
+                        <li>Maintain drawing revision control and document management per ASME Y14.100 standards.</li>
+                        <li>Convert legacy 2D AutoCAD drawings into parametric 3D Inventor models — 200+ completed to date.</li>
+                        <li>Reduced drawing revision turnaround time by 25% through implementation of standardized CAD templates, layer conventions, and automated title blocks.</li>
+                    </ul>
+                    <div class="timeline-badge">🏆 Key Win: 25% faster revision turnaround + 200-drawing library adopted department-wide</div>
                 </div>
-                <div class="job-company">Teter Architects & Engineers — Fresno, CA</div>
-                <ul>
-                    <li>Produce detailed mechanical, plumbing, and HVAC system drawings for commercial and industrial building projects using AutoCAD Mechanical and Autodesk Inventor.</li>
-                    <li>Create 3D models and assembly drawings for custom mechanical equipment and building systems.</li>
-                    <li>Develop fabrication drawings with GD&T annotations, BOMs, and material specifications.</li>
-                    <li>Collaborate with mechanical engineers and project managers to revise drawings based on design changes and client feedback.</li>
-                    <li>Maintain drawing revision control and document management per ASME Y14.5 standards.</li>
-                    <li>Convert legacy 2D drawings into parametric 3D models using Inventor and Rhino 3D.</li>
-                    <li>Reduced drawing revision turnaround time by 25% through implementation of standardized CAD templates and blocks.</li>
-                </ul>
-                <span class="job-badge">Key Win: 25% faster revision turnaround</span>
             </div>
-
-            <div class="job">
-                <div class="job-header">
-                    <div class="job-title">CAD Technician / Drafter</div>
-                    <div class="job-date">2020 – 2022</div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-header">
+                        <div class="timeline-title">CAD Technician / Drafter</div>
+                        <div class="timeline-date">2020 – 2022</div>
+                    </div>
+                    <div class="timeline-company">🏭 Lyons Magnus — Fresno, CA</div>
+                    <ul class="timeline-list">
+                        <li>Drafted technical drawings for food processing equipment, piping systems, and facility layouts using AutoCAD Mechanical and LibreCAD.</li>
+                        <li>Created 3D surface models of equipment components in Rhino 3D for prototyping, visualization, and stakeholder approval.</li>
+                        <li>Prepared as-built drawings and redline markups for equipment installation and facility modifications.</li>
+                        <li>Developed detailed parts lists, assembly instructions, and maintenance documentation packages.</li>
+                        <li>Assisted engineers with tolerance analysis and design optimization using SolveSpace for constraint-based modeling.</li>
+                        <li>Managed CAD file library and standardized layer conventions, lineweights, and title blocks across the drafting department.</li>
+                        <li>Designed custom stainless steel piping manifold for juice concentrate line — reduced fabrication errors by 30% vs. previous design.</li>
+                    </ul>
+                    <div class="timeline-badge">🏆 Key Win: 30% reduction in fabrication errors on critical manifold project</div>
                 </div>
-                <div class="job-company">Lyons Magnus — Fresno, CA</div>
-                <ul>
-                    <li>Drafted technical drawings for food processing equipment, piping systems, and facility layouts using AutoCAD Mechanical and LibreCAD.</li>
-                    <li>Created 3D surface models of equipment components using Rhino 3D for prototyping and visualization.</li>
-                    <li>Prepared as-built drawings and redline markups for equipment installation and facility modifications.</li>
-                    <li>Developed detailed parts lists, assembly instructions, and maintenance documentation.</li>
-                    <li>Assisted engineers with tolerance analysis and design optimization using SolveSpace for constraint-based modeling.</li>
-                    <li>Managed CAD file library and standardized layer conventions, lineweights, and title blocks across department.</li>
-                </ul>
-                <span class="job-badge">Key Win: 30% reduction in fabrication errors</span>
             </div>
-
-            <div class="job">
-                <div class="job-header">
-                    <div class="job-title">Junior Drafter (Internship → Full-Time)</div>
-                    <div class="job-date">2018 – 2020</div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Junior Drafter (Internship → Full-Time)</div>
+                        <div class="timeline-date">2018 – 2020</div>
+                    </div>
+                    <div class="timeline-company">🔒 Pelco by Schneider Electric — Fresno, CA</div>
+                    <ul class="timeline-list">
+                        <li>Started as drafting intern and earned full-time Junior Drafter promotion upon graduation from Clovis Community College.</li>
+                        <li>Created 2D fabrication drawings and 3D part models for security camera mounting hardware and weather enclosures.</li>
+                        <li>Used Autodesk Inventor Professional to design sheet metal components and generate production flat patterns.</li>
+                        <li>Prepared engineering change orders (ECOs) and updated drawings to reflect design revisions with full traceability.</li>
+                        <li>Collaborated directly with manufacturing team to resolve design-for-manufacturability issues before production release.</li>
+                        <li>Gained foundational experience in mechanical drafting standards, dimensioning practices, and engineering workflows.</li>
+                    </ul>
+                    <div class="timeline-badge">🏆 Key Win: Zero production-line rejections on new enclosure designs (2019–2020)</div>
                 </div>
-                <div class="job-company">Pelco by Schneider Electric — Fresno, CA</div>
-                <ul>
-                    <li>Started as drafting intern and progressed to full-time Junior Drafter role upon graduation.</li>
-                    <li>Created 2D fabrication drawings and 3D part models for security camera mounting hardware and enclosures.</li>
-                    <li>Used Autodesk Inventor Professional to design sheet metal components and generate flat patterns.</li>
-                    <li>Prepared engineering change orders (ECOs) and updated drawings to reflect design revisions.</li>
-                    <li>Collaborated with manufacturing team to resolve design-for-manufacturability issues.</li>
-                    <li>Gained foundational experience in mechanical drafting standards, dimensioning practices, and engineering workflows.</li>
-                </ul>
-                <span class="job-badge">Key Win: Zero production-line rejections on new enclosure designs</span>
             </div>
-
         </div>
     </div>
 </section>
 
-<!-- Key Projects -->
-<section id="projects" style="background:#fafafa;">
+<!-- Projects -->
+<section id="projects">
     <div class="container">
-        <h2><span class="icon">🚀</span> Key Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Legacy Drawing Conversion Library</h3>
-                <div class="project-meta">Teter Architects & Engineers • AutoCAD Mechanical, Inventor, Rhino 3D</div>
-                <p>Led the conversion of 200+ legacy 2D AutoCAD drawings into fully parametric 3D Inventor models. Established consistent modeling conventions, naming, layers, parameter tables, and constraints. Created a reusable mechanical systems model library covering HVAC, plumbing, and structural components.</p>
-                <div class="outcome">Outcome: Reduced future design iteration time by ~40%; library adopted department-wide.</div>
+        <div class="section-header fade-in">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Selected Projects</h2>
+            <p class="section-desc">Four case studies demonstrating range, depth, and measurable impact across parametric modeling, surface design, sheet metal, and systems standardization.</p>
+        </div>
+        <div class="projects-filter fade-in">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="parametric">Parametric</button>
+            <button class="filter-btn" data-filter="sheetmetal">Sheet Metal</button>
+            <button class="filter-btn" data-filter="piping">Piping</button>
+            <button class="filter-btn" data-filter="standards">Standards</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+            <div class="project-card fade-in" data-category="parametric standards">
+                <div class="project-header">
+                    <div class="project-tags">
+                        <span class="project-tag accent">Parametric Modeling</span>
+                        <span class="project-tag">Standards</span>
+                    </div>
+                    <h3>Legacy Drawing Conversion Library</h3>
+                    <div class="project-meta">Teter Architects & Engineers • AutoCAD Mechanical, Inventor, Rhino 3D</div>
+                </div>
+                <div class="project-body">
+                    <p>Led the conversion of 200+ legacy 2D AutoCAD HVAC, plumbing, and structural drawings into fully parametric 3D Inventor models with intelligent constraint trees and parameter tables.</p>
+                    <ul class="project-list">
+                        <li>Established consistent modeling conventions: naming, layers, parameter tables, and geometric constraints</li>
+                        <li>Created reusable mechanical systems model library covering HVAC ductwork, plumbing fixtures, and structural connectors</li>
+                        <li>Documented each model with metadata tags, version history, and standard annotations</li>
+                        <li>Library adopted as department reference standard for all new commercial and industrial projects</li>
+                    </ul>
+                </div>
+                <div class="project-footer">
+                    <div class="project-outcome">📈 Outcome: Reduced future design iteration time by ~40%; cut revision turnaround by 25%</div>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Custom Piping Manifold Design</h3>
-                <div class="project-meta">Lyons Magnus • Inventor, Rhino 3D, SolveSpace</div>
-                <p>Designed a stainless steel piping manifold for a juice concentrate processing line. Modeled complex surface geometry in Rhino 3D, validated constraints in SolveSpace. Produced full fabrication drawing packages with GD&T per ASME Y14.5, BOMs, and weld symbols. Iterated through 3 design revisions based on manufacturing feedback.</p>
-                <div class="outcome">Outcome: Reduced fabrication errors by 30% vs. previous manifold.</div>
+            <div class="project-card fade-in" data-category="piping">
+                <div class="project-header">
+                    <div class="project-tags">
+                        <span class="project-tag accent">Piping Design</span>
+                        <span class="project-tag">Surface Modeling</span>
+                    </div>
+                    <h3>Custom Stainless Steel Piping Manifold</h3>
+                    <div class="project-meta">Lyons Magnus • Inventor, Rhino 3D, SolveSpace</div>
+                </div>
+                <div class="project-body">
+                    <p>Designed a stainless steel piping manifold for a juice concentrate processing line, requiring complex surface geometry for optimized flow and full fabrication documentation.</p>
+                    <ul class="project-list">
+                        <li>Modeled complex internal surface geometry in Rhino 3D for flow path optimization and visualization</li>
+                        <li>Validated geometric constraints and tolerance stack-ups in SolveSpace before release</li>
+                        <li>Produced complete fabrication drawing package: GD&T per ASME Y14.5, BOMs, weld symbols, material specs</li>
+                        <li>Iterated through 3 design revisions based on manufacturing feedback and weld accessibility</li>
+                    </ul>
+                </div>
+                <div class="project-footer">
+                    <div class="project-outcome">📈 Outcome: Reduced fabrication errors by 30% compared to previous manifold iteration</div>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Sheet Metal Enclosure Product Line</h3>
-                <div class="project-meta">Pelco by Schneider Electric • Inventor, AutoCAD Mechanical</div>
-                <p>Designed sheet metal components for security camera mounting hardware and weather enclosures. Generated flat patterns, bend allowance tables, and CNC-ready DXF exports from 3D models. Managed engineering change orders (ECOs) across 50+ part numbers. Collaborated directly with manufacturing to resolve DFM issues before production release.</p>
-                <div class="outcome">Outcome: Zero production-line rejections on new enclosure designs during 2019–2020.</div>
+            <div class="project-card fade-in" data-category="sheetmetal">
+                <div class="project-header">
+                    <div class="project-tags">
+                        <span class="project-tag accent">Sheet Metal</span>
+                        <span class="project-tag">DFM</span>
+                    </div>
+                    <h3>Sheet Metal Enclosure Product Line</h3>
+                    <div class="project-meta">Pelco by Schneider Electric • Inventor, AutoCAD Mechanical</div>
+                </div>
+                <div class="project-body">
+                    <p>Owned the design and documentation of weather-resistant enclosures and mounting hardware for security camera systems across 50+ active part numbers.</p>
+                    <ul class="project-list">
+                        <li>Designed sheet metal components in Inventor with proper bend allowances, relief cuts, and flange clearances</li>
+                        <li>Generated flat patterns and bend allowance tables for brake press programming</li>
+                        <li>Exported CNC-ready DXF files with clean geometry and no self-intersections</li>
+                        <li>Managed ECOs across 50+ part numbers with full revision traceability and change justification</li>
+                    </ul>
+                </div>
+                <div class="project-footer">
+                    <div class="project-outcome">📈 Outcome: Zero production-line rejections on new enclosure designs during 2019–2020</div>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Standardized CAD Template System</h3>
-                <div class="project-meta">Teter Architects & Engineers • AutoCAD, LibreCAD, Inventor</div>
-                <p>Created a unified CAD template system with automated title blocks, layer conventions, and BOM formats. Defined lineweight standards, text styles, and dimension settings across AutoCAD and LibreCAD. Built custom Inventor iProperties templates for consistent part metadata across the team. Wrote documentation guide for onboarding new drafters.</p>
-                <div class="outcome">Outcome: Adopted department-wide; reduced setup time for new projects by 60%.</div>
+            <div class="project-card fade-in" data-category="standards">
+                <div class="project-header">
+                    <div class="project-tags">
+                        <span class="project-tag accent">Template System</span>
+                        <span class="project-tag">Workflow</span>
+                    </div>
+                    <h3>Standardized CAD Template System</h3>
+                    <div class="project-meta">Teter Architects & Engineers • AutoCAD, LibreCAD, Inventor</div>
+                </div>
+                <div class="project-body">
+                    <p>Built a unified template ecosystem that eliminated inconsistency between drafters and automated the most repetitive setup tasks across three CAD platforms.</p>
+                    <ul class="project-list">
+                        <li>Created automated title blocks with project metadata fields that populate from drawing properties</li>
+                        <li>Defined locked layer conventions, lineweight standards, and dimension styles across AutoCAD and LibreCAD</li>
+                        <li>Built custom Inventor iProperties templates for consistent part metadata, BOM linking, and revision tables</li>
+                        <li>Authored 12-page onboarding guide for new drafters — reduced training time from 3 days to 1 day</li>
+                    </ul>
+                </div>
+                <div class="project-footer">
+                    <div class="project-outcome">📈 Outcome: New project setup time reduced by 60%; adopted department-wide immediately</div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Skills Matrix -->
+<!-- Skills -->
 <section id="skills" class="skills-section">
     <div class="container">
-        <h2><span class="icon">🛠️</span> Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-group">
-                <h3>CAD Software</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag expert">AutoCAD Mechanical</span>
-                    <span class="skill-tag expert">Autodesk Inventor</span>
-                    <span class="skill-tag expert">Rhino 3D</span>
-                    <span class="skill-tag expert">LibreCAD</span>
-                    <span class="skill-tag">SolveSpace</span>
-                    <span class="skill-tag cert">SolidWorks (CSWA)</span>
-                    <span class="skill-tag">AutoCAD LT</span>
-                    <span class="skill-tag">FreeCAD</span>
-                    <span class="skill-tag">OpenSCAD</span>
+        <div class="section-header fade-in">
+            <div class="section-label">Technical Arsenal</div>
+            <h2 class="section-title">Skills & Proficiency</h2>
+            <p class="section-desc">Honest assessment of tool mastery, from daily production drivers to emerging platforms I'm actively developing.</p>
+        </div>
+        <div class="skills-layout">
+            <div class="fade-in">
+                <div class="skill-category">
+                    <h3><span class="icon">💻</span> CAD Software</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">AutoCAD Mechanical</span>
+                            <span class="skill-level level-expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:95%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Autodesk Inventor</span>
+                            <span class="skill-level level-expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:92%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Rhino 3D</span>
+                            <span class="skill-level level-expert">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">LibreCAD</span>
+                            <span class="skill-level level-expert">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:80%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">SolidWorks</span>
+                            <span class="skill-level level-proficient">Proficient</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:70%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">SolveSpace</span>
+                            <span class="skill-level level-proficient">Proficient</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:65%"></div></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><span class="icon">📐</span> Drafting Standards</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">ASME Y14.5 (GD&T)</span>
+                            <span class="skill-level level-expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">ASME Y14.100</span>
+                            <span class="skill-level level-advanced">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:80%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">ANSI / ISO 128</span>
+                            <span class="skill-level level-advanced">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:78%"></div></div>
+                    </div>
                 </div>
             </div>
-            <div class="skill-group">
-                <h3>Drafting Standards</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag expert">ASME Y14.5 (GD&T)</span>
-                    <span class="skill-tag">ASME Y14.100</span>
-                    <span class="skill-tag">ANSI Standards</span>
-                    <span class="skill-tag">ISO 128</span>
-                    <span class="skill-tag">Layer Management</span>
-                    <span class="skill-tag">Title Block Standards</span>
+            <div class="fade-in">
+                <div class="skill-category">
+                    <h3><span class="icon">📋</span> Documentation & Workflow</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Fabrication & Assembly Drawings</span>
+                            <span class="skill-level level-expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:95%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">BOM Creation & ECO Management</span>
+                            <span class="skill-level level-expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:88%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Revision Control / PDM Basics</span>
+                            <span class="skill-level level-advanced">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:75%"></div></div>
+                    </div>
                 </div>
-            </div>
-            <div class="skill-group">
-                <h3>Documentation</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Fabrication Drawings</span>
-                    <span class="skill-tag">Assembly Drawings</span>
-                    <span class="skill-tag">BOM Creation</span>
-                    <span class="skill-tag">ECOs</span>
-                    <span class="skill-tag">As-Built Drawings</span>
-                    <span class="skill-tag">Shop Drawings</span>
+                <div class="skill-category">
+                    <h3><span class="icon">🎯</span> Industry Knowledge</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HVAC / MEP Systems</span>
+                            <span class="skill-level level-advanced">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:82%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Piping Systems & Process Equipment</span>
+                            <span class="skill-level level-advanced">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:80%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Sheet Metal Fabrication</span>
+                            <span class="skill-level level-expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Machining & Welding Symbols</span>
+                            <span class="skill-level level-advanced">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:78%"></div></div>
+                    </div>
                 </div>
-            </div>
-            <div class="skill-group">
-                <h3>Design & Modeling</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Parametric Modeling</span>
-                    <span class="skill-tag">3D Part Modeling</span>
-                    <span class="skill-tag">Assembly Modeling</span>
-                    <span class="skill-tag">Sheet Metal Design</span>
-                    <span class="skill-tag">Surface Modeling</span>
-                    <span class="skill-tag">Reverse Engineering</span>
+                <div class="skill-category">
+                    <h3><span class="icon">🔮</span> Emerging / Transferable</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">FreeCAD</span>
+                            <span class="skill-level level-familiar">Familiar</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:40%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">OpenSCAD</span>
+                            <span class="skill-level level-familiar">Familiar</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:35%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">BIM / IFC Workflows</span>
+                            <span class="skill-level level-familiar">Foundational</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-fill" style="--fill-width:30%"></div></div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CAD Tool Proficiency Matrix -->
-<section id="tools">
+<!-- Certifications -->
+<section id="certs">
     <div class="container">
-        <h2><span class="icon">📊</span> CAD Tool Proficiency Matrix</h2>
-        <p style="margin-bottom:20px; color:var(--muted); font-size:0.95rem;">
-            Mapping of direct and transferable experience across commercial and open-source CAD ecosystems. 
-            <strong>G</strong> = Direct match to target tool. <strong>I</strong> = Indirect / transferable skill.
-        </p>
-        <div style="overflow-x:auto;">
-            <table class="tools-table">
-                <thead>
-                    <tr>
-                        <th>Tool</th>
-                        <th>Level</th>
-                        <th>Years</th>
-                        <th>Transferable / Similar Tools</th>
-                        <th>Match</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>AutoCAD Mechanical</strong></td>
-                        <td><span class="level-pill level-expert">Expert</span></td>
-                        <td>4+</td>
-                        <td>BricsCAD Mech, NanoCAD, TurboCAD</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Autodesk Inventor</strong></td>
-                        <td><span class="level-pill level-expert">Expert</span></td>
-                        <td>4+</td>
-                        <td>SolidWorks, CATIA, PTC Creo</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Rhino 3D</strong></td>
-                        <td><span class="level-pill level-expert">Advanced</span></td>
-                        <td>4+</td>
-                        <td>Fusion 360, SolidWorks, CATIA</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>LibreCAD</strong></td>
-                        <td><span class="level-pill level-expert">Advanced</span></td>
-                        <td>2+</td>
-                        <td>AutoCAD LT, DraftSight, QCAD CE</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>SolveSpace</strong></td>
-                        <td><span class="level-pill level-proficient">Proficient</span></td>
-                        <td>2+</td>
-                        <td>FreeCAD, OnShape, BRL-CAD</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>SolidWorks</strong></td>
-                        <td><span class="level-pill level-proficient">Proficient</span></td>
-                        <td>Cert.</td>
-                        <td>Fusion 360, OnShape — CSWA Certified</td>
-                        <td><span class="match-badge match-i">I</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>AutoCAD LT</strong></td>
-                        <td><span class="level-pill level-expert">Advanced</span></td>
-                        <td>4+</td>
-                        <td>DraftSight, BricsCAD</td>
-                        <td><span class="match-badge match-i">I</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>FreeCAD</strong></td>
-                        <td><span class="level-pill level-familiar">Familiar</span></td>
-                        <td>—</td>
-                        <td>Direct SolveSpace + SolidSkills transfer</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>OpenSCAD</strong></td>
-                        <td><span class="level-pill level-familiar">Familiar</span></td>
-                        <td>—</td>
-                        <td>Constraint-based modeling via SolveSpace</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>VectorWorks</strong></td>
-                        <td><span class="level-pill level-familiar">Foundational</span></td>
-                        <td>—</td>
-                        <td>CAD/BIM concepts from Inventor + HVAC work</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>FreeCAD BIM/IFC</strong></td>
-                        <td><span class="level-pill level-familiar">Foundational</span></td>
-                        <td>—</td>
-                        <td>BIM workflows from HVAC/MEP projects</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>BlenderBIM/Bonsai</strong></td>
-                        <td><span class="level-pill level-familiar">Foundational</span></td>
-                        <td>—</td>
-                        <td>BIM + 3D modeling foundations</td>
-                        <td><span class="match-badge match-g">G</span></td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="section-header fade-in">
+            <div class="section-label">Credentials</div>
+            <h2 class="section-title">Certifications & Memberships</h2>
+            <p class="section-desc">Industry-recognized credentials that validate technical competency and commitment to professional standards.</p>
         </div>
-    </div>
-</section>
-
-<!-- Education & Certs -->
-<section id="education" style="background:#fafafa;">
-    <div class="container">
-        <h2><span class="icon">🎓</span> Education & Certifications</h2>
-        <div class="edu-grid">
-            <div class="edu-card">
-                <div class="degree">B.S. Mechanical Engineering Technology</div>
-                <div class="school">California State University, Fresno</div>
-                <div class="year">Fresno, CA • 2020</div>
+        <div class="certs-grid">
+            <div class="cert-card fade-in">
+                <div class="cert-icon">🏆</div>
+                <h3>Certified SolidWorks Associate (CSWA)</h3>
+                <div class="cert-issuer">Dassault Systemes</div>
+                <div class="cert-desc">Validates core SolidWorks modeling competency including part design, assembly creation, and drawing documentation. Foundation for pursuing CSWP.</div>
             </div>
-            <div class="edu-card">
-                <div class="degree">A.S. Computer-Aided Drafting & Design</div>
-                <div class="school">Clovis Community College</div>
-                <div class="year">Clovis, CA • 2018</div>
+            <div class="cert-card fade-in">
+                <div class="cert-icon">🎓</div>
+                <h3>Autodesk Certified Professional</h3>
+                <div class="cert-issuer">Autodesk — AutoCAD for Mechanical Design</div>
+                <div class="cert-desc">Professional-level certification confirming advanced AutoCAD Mechanical skills: layer management, mechanical design workflows, and production drawing standards.</div>
+            </div>
+            <div class="cert-card fade-in">
+                <div class="cert-icon">🛡️</div>
+                <h3>OSHA 30-Hour General Industry</h3>
+                <div class="cert-issuer">OSHA / Authorized Training Provider</div>
+                <div class="cert-desc">Comprehensive safety training for manufacturing and industrial environments. Enables safe site visits, shop floor collaboration, and facility walk-downs.</div>
             </div>
         </div>
-        <ul class="cert-list">
-            <li><span class="cert-icon">🏆</span> Certified SolidWorks Associate (CSWA) — Dassault Systemes</li>
-            <li><span class="cert-icon">🏆</span> Autodesk Certified Professional: AutoCAD for Mechanical Design</li>
-            <li><span class="cert-icon">🏆</span> OSHA 30-Hour General Industry Certification</li>
-        </ul>
-        <div style="margin-top:24px;">
-            <h3 style="font-size:1rem; color:var(--muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.5px;">Professional Memberships</h3>
-            <div class="skill-tags">
-                <span class="skill-tag">American Design Drafting Association (ADDA)</span>
-                <span class="skill-tag">American Society of Mechanical Engineers (ASME)</span>
+        <div class="section-header fade-in" style="margin-top:60px; margin-bottom:30px;">
+            <h3 class="section-title" style="font-size:1.4rem;">Professional Memberships</h3>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🏛️</div>
+                <h3>American Design Drafting Association</h3>
+                <p>ADDA — Active member supporting certification credibility and access to professional drafting resources and job boards.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">⚙️</div>
+                <h3>American Society of Mechanical Engineers</h3>
+                <p>ASME — Member with access to Y14.5 standards updates, technical publications, and industry networking events.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Why Hire -->
-<section id="value">
+<!-- Education -->
+<section id="education" class="edu-section">
     <div class="container">
-        <h2><span class="icon">🎯</span> Why I'm a Strong Fit</h2>
-        <div class="projects-grid" style="margin-top:10px;">
-            <div class="project-card">
-                <h3>Multi-Tool Proficiency</h3>
-                <p>Production experience across 5+ surveyed tools (AutoCAD Mechanical, Inventor, Rhino 3D, LibreCAD, SolveSpace) plus certified SolidWorks skills. Can produce assets across parametric, surface, constraint-based, and 2D drafting paradigms without a steep learning curve.</p>
+        <div class="section-header fade-in">
+            <div class="section-label">Academic Foundation</div>
+            <h2 class="section-title">Education</h2>
+            <p class="section-desc">Formal training in mechanical engineering technology and computer-aided drafting from Central Valley institutions.</p>
+        </div>
+        <div class="edu-timeline">
+            <div class="edu-item fade-in">
+                <div class="edu-year">2020</div>
+                <div class="edu-content">
+                    <h3>Bachelor of Science in Mechanical Engineering Technology</h3>
+                    <div class="edu-school">California State University, Fresno</div>
+                    <div class="edu-location">Fresno, CA</div>
+                    <div class="edu-note">Completed while working full-time at Lyons Magnus. Coursework emphasized manufacturing processes, materials science, and CAD/CAM integration — directly applicable to daily drafting workflows.</div>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Open-Source CAD Readiness</h3>
-                <p>Unlike drafters locked into proprietary ecosystems, I already use LibreCAD and SolveSpace in production. I understand the open-source CAD workflow and can rapidly onboard to FreeCAD, OpenSCAD, and QCAD CE.</p>
+            <div class="edu-item fade-in">
+                <div class="edu-year">2018</div>
+                <div class="edu-content">
+                    <h3>Associate of Science in Computer-Aided Drafting & Design</h3>
+                    <div class="edu-school">Clovis Community College</div>
+                    <div class="edu-location">Clovis, CA</div>
+                    <div class="edu-note">Intensive hands-on program covering 2D drafting fundamentals, 3D solid modeling, and introductory GD&T. Direct pipeline into Pelco internship and subsequent full-time offer.</div>
+                </div>
             </div>
-            <div class="project-card">
-                <h3>Standards-Driven Output</h3>
-                <p>Every asset follows ASME Y14.5, ASME Y14.100, and ISO 128. This means consistent, predictable structure — clean geometry, proper annotations, logical layer organization, and complete metadata.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="container">
+        <div class="section-header fade-in">
+            <div class="section-label">What I Deliver</div>
+            <h2 class="section-title">Services & Capabilities</h2>
+            <p class="section-desc">End-to-end CAD and drafting services from concept documentation to manufacturing release.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">📐</div>
+                <h3>2D Drafting & Detailing</h3>
+                <p>Production-ready fabrication drawings, assembly drawings, shop drawings, and as-built documentation with full GD&T annotations per ASME Y14.5.</p>
             </div>
-            <div class="project-card">
-                <h3>Scale & Batch Production</h3>
-                <p>Demonstrated ability to work at scale (200+ drawing conversions) while maintaining quality and consistency. AI datasets require volume with uniformity — that's exactly the discipline I bring.</p>
+            <div class="service-card fade-in">
+                <div class="service-icon">🧊</div>
+                <h3>3D Parametric Modeling</h3>
+                <p>Part and assembly models with constraints, parameter tables, design tables, and configurations for rapid variant generation and design automation.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🌊</div>
+                <h3>Surface & Freeform Modeling</h3>
+                <p>Complex surface geometry creation in Rhino 3D for non-prismatic components, organic shapes, flow optimization, and high-fidelity visualization.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🔗</div>
+                <h3>Constraint-Based Modeling</h3>
+                <p>Geometric constraint solving and parametric sketch workflows in SolveSpace for design validation, tolerance analysis, and mechanism simulation.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">📋</div>
+                <h3>Standards & Documentation</h3>
+                <p>Complete engineering documentation packages: BOMs, ECOs, revision control, material specs, weld symbols, and title block standardization.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🔄</div>
+                <h3>Cross-Platform Workflows</h3>
+                <p>Seamless translation between commercial (AutoCAD, Inventor, SolidWorks) and open-source (LibreCAD, SolveSpace, FreeCAD) CAD ecosystems.</p>
             </div>
         </div>
     </div>
@@ -848,35 +1760,172 @@
 <!-- Contact -->
 <section id="contact" class="contact-section">
     <div class="container">
-        <h2><span class="icon">✉️</span> Contact & Availability</h2>
-        <p style="opacity:0.85; max-width:600px; margin:0 auto 30px; font-size:1.05rem;">
-            Available immediately for project-based work and remote collaboration. 
-            Open to opportunities in mechanical drafting, CAD asset creation, and AI research digital asset initiatives.
-        </p>
+        <div class="section-header fade-in">
+            <div class="section-label" style="background:rgba(255,255,255,0.1); color:white; border-color:rgba(255,255,255,0.2);">Let's Connect</div>
+            <h2 class="section-title">Start a Project</h2>
+            <p class="section-desc">Available immediately for project-based work, contract drafting, and remote collaboration. Based in Clovis, CA — serving the Central Valley and beyond.</p>
+        </div>
         <div class="contact-grid">
-            <div class="contact-item">
-                <strong>Name</strong>
-                <span>Mohammed Bin Mahfodh</span>
+            <div class="contact-info fade-in">
+                <h3>Contact Information</h3>
+                <p>Whether you need a full drawing package, legacy conversion, or standards consultation, I'm ready to discuss your project requirements and timeline.</p>
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">👤</div>
+                        <div class="contact-detail-text">
+                            <strong>Full Name</strong>
+                            <span>Mohammed Bin Mahfodh</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📍</div>
+                        <div class="contact-detail-text">
+                            <strong>Location</strong>
+                            <span>Clovis, CA 93611</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">✉️</div>
+                        <div class="contact-detail-text">
+                            <strong>Email</strong>
+                            <span>Mohammed.Bin.Mahfodh@outlook.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">🕐</div>
+                        <div class="contact-detail-text">
+                            <strong>Availability</strong>
+                            <span>Immediate / Flexible Schedule</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="contact-item">
-                <strong>Location</strong>
-                <span>Clovis, CA 93611</span>
-            </div>
-            <div class="contact-item">
-                <strong>Email</strong>
-                <span>Mohammed.Bin.Mahfodh@outlook.com</span>
-            </div>
-            <div class="contact-item">
-                <strong>Availability</strong>
-                <span>Immediate / Flexible</span>
+            <div class="contact-form fade-in">
+                <form onsubmit="event.preventDefault(); alert('This is a portfolio demo form. Please email Mohammed.Bin.Mahfodh@outlook.com directly.');">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Type</label>
+                        <input type="text" placeholder="e.g., Legacy 2D to 3D Conversion, Sheet Metal Design">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Tell me about your project, timeline, and CAD platform requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message →</button>
+                </form>
             </div>
         </div>
     </div>
 </section>
 
+<!-- Footer -->
 <footer>
     <p>© 2026 Mohammed Bin Mahfodh. All rights reserved.</p>
+    <p style="margin-top:8px; font-size:0.85rem;">Mechanical Drafter & CAD Specialist • Clovis, CA • <a href="mailto:Mohammed.Bin.Mahfodh@outlook.com">Mohammed.Bin.Mahfodh@outlook.com</a></p>
 </footer>
+
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (prefersDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️';
+    }
+    themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        if (current === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            themeToggle.textContent = '🌙';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️';
+        }
+    });
+
+    // Fade in animation on scroll
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                // Animate skill bars
+                const fills = entry.target.querySelectorAll('.skill-fill');
+                fills.forEach(fill => fill.classList.add('animate'));
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Project filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+            projectCards.forEach(card => {
+                const categories = card.getAttribute('data-category') || '';
+                if (filter === 'all' || categories.includes(filter)) {
+                    card.style.display = 'flex';
+                    setTimeout(() => card.style.opacity = '1', 10);
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+        });
+    });
+
+    // Mobile menu (basic toggle)
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.querySelector('.nav-links');
+    mobileMenuBtn.addEventListener('click', () => {
+        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '72px';
+        navLinks.style.left = '0';
+        navLinks.style.right = '0';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.background = 'var(--bg-primary)';
+        navLinks.style.padding = '20px';
+        navLinks.style.boxShadow = 'var(--shadow-lg)';
+        navLinks.style.borderBottom = '1px solid var(--border)';
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Close mobile menu if open
+                if (window.innerWidth <= 900) {
+                    navLinks.style.display = 'none';
+                }
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
